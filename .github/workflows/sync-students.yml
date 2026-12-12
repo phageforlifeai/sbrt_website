@@ -1,0 +1,40 @@
+name: Sync Phage Student Opportunities
+
+on:
+  schedule:
+    # Runs automatically every day at 02:30 UTC (08:00 IST)
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch bacteriophage fellowships, postdocs & industry openings
+        env:
+          # Optional: add SBRT_STUDENTS_SHEET in Repository Secrets if you want a Google Sheet merged too
+          SBRT_STUDENTS_SHEET: ${{ secrets.SBRT_STUDENTS_SHEET }}
+        run: node scripts/sync-students.js
+
+      - name: Commit updated students-data.json if changed
+        run: |
+          git config user.name "sbrt-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add students-data.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-sync bacteriophage student & postdoc opportunities"
+            git push
+          else
+            echo "No new phage opportunities since last run."
+          fi
