@@ -267,6 +267,128 @@ footer.site{border-top:1px solid var(--line);padding:72px 0 40px}
 .quote{border-left:2px solid var(--saffron);padding:8px 0 8px 24px;font:400 19px/1.6 "Source Serif 4",Georgia,serif;max-width:46ch}
 .quote .qby{display:block;margin-top:10px;font:500 10px/1 "Spline Sans Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 
+/* === SBRT STUDIO ENHANCEMENTS === */
+:root{--surf:#fafaf8;--card-bg:#ffffff}
+html[data-theme="dark"]{--surf:#151517;--card-bg:#121214}
+html[data-theme="dark"] .phage #rig img,
+html[data-theme="dark"] .phead-art{filter:invert(0.92) hue-rotate(180deg) contrast(1.06);mix-blend-mode:screen}
+html[data-theme="dark"] figure.plate img{background:#1a1a1d;filter:grayscale(1) contrast(1.06)}
+html[data-theme="dark"] figure.plate:hover img{filter:none}
+.sec-alt{background:var(--surf)}
+
+/* Header & mobile drawer */
+header{gap:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+html[data-theme="dark"] header{background:rgba(14,14,15,.92)}
+nav{gap:clamp(14px,1.9vw,30px);margin-left:clamp(18px,2.8vw,48px);flex-wrap:nowrap}
+nav a{white-space:nowrap;position:relative;padding:4px 0;transition:color .2s}
+nav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ink)}
+.right{gap:14px;white-space:nowrap}
+.theme-btn,.menu-btn{background:transparent;border:1px solid var(--line);border-radius:3px;color:var(--mut);font:500 10px/1 "Spline Sans Mono",ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.theme-btn:hover,.menu-btn:hover{border-color:var(--ink);color:var(--ink);background:var(--pill)}
+.menu-btn{display:none}
+.mdrawer{border-bottom:1px solid var(--line);background:var(--bg);padding:18px 20px 24px;position:sticky;top:54px;z-index:4}
+.mdrawer-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;max-width:560px}
+.mdrawer a{display:block;padding:8px 0;font-size:14px;color:var(--mut);border-bottom:1px solid var(--line)}
+.mdrawer a[aria-current="page"],.mdrawer a:hover{color:var(--ink);font-weight:500}
+@media(max-width:980px){
+  header{grid-template-columns:1fr auto;padding:14px 20px}
+  nav{display:none}
+  .menu-btn{display:inline-block}
+}
+
+/* Optimal Opening Hero Layout */
+.hero{position:relative;display:block;min-height:calc(100svh - 55px);padding:0;overflow:hidden}
+.hero #lawn{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;display:block;z-index:3;pointer-events:none}
+.hero-inner{position:relative;z-index:2;width:100%;min-height:calc(100svh - 55px);max-width:1440px;margin:0 auto;padding:clamp(24px,3.2vw,44px) 32px clamp(24px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 10.5px/1.4 "Spline Sans Mono",ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:14px}
+.hero .hero-copy h1{margin:0;font:800 clamp(68px,9.6vw,148px)/.88 Archivo,sans-serif;letter-spacing:-.02em;pointer-events:none}
+.hero .hero-copy h1 sup{font:500 clamp(14px,1.5vw,22px)/1 Inter,sans-serif;vertical-align:top;position:relative;top:.45em;margin-left:.14em;border:1.5px solid var(--ink);border-radius:50%;display:inline-grid;place-items:center;width:1.35em;height:1.35em}
+.hero-sub{margin:20px 0 0;max-width:46ch;font:400 clamp(17px,1.55vw,21px)/1.55 "Source Serif 4",Georgia,serif;color:var(--mut)}
+.hero-sub b{color:var(--ink);font-weight:600}
+.hero-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-cue{margin:18px 0 0;font:500 10.5px/1.4 "Spline Sans Mono",ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:8px}
+.hero-cue::before{content:"";width:18px;height:1px;background:var(--saffron);display:inline-block}
+.hero .entries{position:static;width:100%;margin-top:34px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:20px 0 0}
+.hero .entries small{margin-bottom:8px}
+.hero .entries b{font-size:15.5px}
+.hero-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:420px}
+.specimen{position:relative;width:min(100%,420px);overflow:hidden;border:1px solid var(--line);border-radius:6px;background:var(--card-bg);padding:20px 24px 48px;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 48px rgba(10,10,10,.045);transition:border-color .3s,box-shadow .3s}
+html[data-theme="dark"] .specimen{box-shadow:0 18px 48px rgba(0,0,0,.38);background:var(--card-bg)}
+html[data-theme="dark"] .entries a:nth-child(2) small{color:#7aa7ff}
+.specimen:hover{border-color:var(--ink)}
+.specimen::before,.specimen::after{content:"";position:absolute;width:10px;height:10px;border-color:var(--ink);border-style:solid;opacity:.45;pointer-events:none}
+.specimen::before{top:10px;left:10px;border-width:1px 0 0 1px}
+.specimen::after{top:10px;right:10px;border-width:1px 1px 0 0}
+.hero .phage{position:relative;right:auto;bottom:auto;width:min(100%,330px);height:auto;margin:0;align-self:center;aspect-ratio:724/952;cursor:pointer}
+.specimen-cap{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 9.5px/1 "Spline Sans Mono",ui-monospace,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);pointer-events:none;background:transparent}
+.specimen-cap b{color:var(--ink);font-weight:500}
+@media(max-width:980px){
+  .hero{display:block;min-height:auto;padding:0}
+  .hero-inner{min-height:auto;grid-template-columns:1fr;padding:24px 20px 32px;gap:24px}
+  .hero .hero-copy h1{font-size:clamp(60px,19vw,108px)}
+  .hero-stage{min-height:auto}
+  .specimen{width:min(100%,360px);padding:18px 20px 46px}
+  .hero .phage{width:min(100%,280px);margin:0}
+  .hero .entries{grid-template-columns:1fr;gap:14px;margin-top:26px}
+}
+
+/* Global Editorial Polish across Landing & Inner Pages */
+.phead{padding:clamp(64px,7vw,92px) 0 34px;background:radial-gradient(circle at 82% 24%,rgba(47,111,237,.045) 0%,transparent 48%)}
+.phead-art{top:56px;right:36px;width:clamp(210px,19vw,300px);max-height:250px;object-fit:contain}
+.card,.opp-card,.firm-card,.pulse-card,.echo-card{border-radius:4px;background:var(--card-bg)}
+.card:hover,.pulse-card:hover,.echo-card:hover{box-shadow:0 12px 30px rgba(10,10,10,.05)}
+html[data-theme="dark"] .card:hover,.opp-card:hover,.firm-card:hover{box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.btn{border-radius:3px;transition:transform .18s ease,opacity .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(10,10,10,.1)}
+html[data-theme="dark"] .btn:hover{box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.rlist a:hover{background:var(--pill);padding-left:14px;box-shadow:inset 3px 0 0 var(--saffron)}
+.tbl th{background:var(--surf)}
+.strip{background:var(--card-bg)}
+.strip strong{letter-spacing:-.02em}
+.strip div{transition:background .2s}
+.strip div:hover{background:var(--surf)}
+.quote{background:var(--surf);padding:18px 22px 18px 26px;border-radius:0 4px 4px 0}
+.filters input,.filters select,.field input,.field select,.field textarea{border-radius:3px}
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* Students & Opportunities */
+.stu-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.stu-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.stu-tab{background:transparent;border:1px solid var(--line);border-radius:3px;color:var(--mut);font:500 10px/1 "Spline Sans Mono",ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px;cursor:pointer;transition:all .2s}
+.stu-tab:hover{border-color:var(--ink);color:var(--ink)}
+.stu-tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stu-part-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--ink);margin-bottom:22px}
+.stu-part-head h3{margin:0;font:700 clamp(20px,2vw,26px)/1.15 Archivo,sans-serif}
+.stu-part-meta{font:500 10px/1 "Spline Sans Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.opp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:44px}
+@media(max-width:860px){.opp-grid{grid-template-columns:1fr}}
+.opp-card{border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.opp-card:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 12px 28px rgba(10,10,10,.05)}
+.opp-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{font:500 9.5px/1 "Spline Sans Mono",ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line);border-radius:2px;color:var(--mut)}
+.badge-open{border-color:var(--india-green);color:var(--india-green)}
+.badge-private{border-color:var(--saffron);color:#b85d00}
+html[data-theme="dark"] .badge-private{color:var(--saffron)}
+.badge-india{border-color:var(--chakra);color:var(--chakra)}
+html[data-theme="dark"] .badge-india{border-color:#7aa7ff;color:#7aa7ff}
+.badge-abroad{border-color:var(--blue);color:var(--blue)}
+.opp-card h4{margin:0;font:600 16.5px/1.38 Inter,sans-serif}
+.opp-org{font-size:13px;color:var(--mut);margin:4px 0 0}
+.opp-sum{font:400 13.5px/1.55 Inter,sans-serif;color:var(--mut);margin:0}
+.opp-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line);font:500 10.5px/1 "Spline Sans Mono",ui-monospace,Menlo,monospace;color:var(--mut)}
+.opp-go{color:var(--blue);letter-spacing:.1em;text-transform:uppercase}
+.opp-go:hover{text-decoration:underline}
+.firm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:960px){.firm-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.firm-grid{grid-template-columns:1fr}}
+.firm-card{border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:border-color .2s,box-shadow .2s}
+.firm-card:hover{border-color:var(--ink);box-shadow:0 10px 24px rgba(10,10,10,.05)}
+.firm-card h4{margin:0;font:600 15px/1.35 Inter,sans-serif}
+.firm-card p{margin:0;font:400 13px/1.55 Inter,sans-serif;color:var(--mut)}
+.lab-col h3{margin:0 0 16px;font:700 20px/1.2 Archivo,sans-serif}
 </style>
 <script type="application/ld+json">
 {
@@ -286,19 +408,39 @@ footer.site{border-top:1px solid var(--line);padding:72px 0 40px}
 <body>
 <header>
   <a class="logo" href="index.html">SBRT.</a>
-  <nav>
+  <nav aria-label="Primary">
     <a href="about.html">About</a>
+    <a href="students.html">Students</a>
     <a href="icbrar-2026.html">ICBRAR-2026</a>
-    <a href="membership.html">Membership</a>
+    <a href="activities.html">Activities</a>
     <a href="publications.html">Publications</a>
     <a href="news.html">News</a>
-    <a href="beyond-the-lab.html">Beyond the Lab</a>
+    <a href="membership.html">Membership</a>
   </nav>
   <div class="right">
-    <span>English</span>
-    <a href="membership.html#apply">Member login</a>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle color theme">Dark</button>
+    <a href="membership.html#apply">Join SBRT</a>
+    <button type="button" class="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mdrawer" aria-label="Open navigation menu">Menu</button>
   </div>
 </header>
+<div class="mdrawer" id="mdrawer" hidden>
+  <div class="mdrawer-grid">
+    <a href="index.html">Home</a>
+    <a href="about.html">About SBRT</a>
+    <a href="students.html">Students &amp; Fellowships</a>
+    <a href="icbrar-2026.html">ICBRAR-2026</a>
+    <a href="activities.html">Activities</a>
+    <a href="publications.html">Publications</a>
+    <a href="news.html">News &amp; Circulars</a>
+    <a href="membership.html">Membership</a>
+    <a href="leadership.html">Capsid Council</a>
+    <a href="members.html">Member Directory</a>
+    <a href="beyond-the-lab.html">Beyond the Lab</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="honors-recognition.html">Honors &amp; Recognition</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
 
 
 <section class="phead">
@@ -309,7 +451,7 @@ footer.site{border-top:1px solid var(--line);padding:72px 0 40px}
     <span class="lab">7th international conference</span>
     <h1>ICBRAR-2026<br>Hisar.</h1>
     <p class="lead">International Conference on Bacteriophage Research &amp; AMR — two days of phage science under one roof, from therapy to policy.</p>
-    <div class="pills"><span class="pill">3–4 November 2026</span><span class="pill">Hisar, India</span><span class="pill">Theme · Combating AMR under one health paradigm</span><span class="pill">Members save 10%</span></div>
+    <div class="pills"><span class="pill">3&ndash;4 November 2026</span><span class="pill">Pre-conference workshop &middot; 1&ndash;2 Nov</span><span class="pill">ICAR-NRCE, Hisar</span><span class="pill">Next edition: Nagpur</span></div>
   </div>
 </section>
 
@@ -318,7 +460,7 @@ footer.site{border-top:1px solid var(--line);padding:72px 0 40px}
     <div class="sec-head"><h2>About the conference</h2><span class="note">01 / ICBRAR</span></div>
     <div class="g2">
       <p>ICBRAR is the society’s flagship biennial meeting. The 7th edition gathers microbiologists, clinicians, veterinarians, industry and students for keynotes, symposia, workshops, poster sessions and the society’s annual business.</p>
-      <p>The 2026 theme — “Combating AMR under one health paradigm” — frames bacteriophages as a cross-sector answer to antimicrobial resistance: in hospitals, farms, food chains and the environment.</p>
+      <p>The 2026 theme &mdash; &ldquo;Combating Antimicrobial Resistance Under One Health Paradigm &mdash; Bacteriophages &amp; Beyond&rdquo; &mdash; was hosted by NCVTC, ICAR&ndash;National Research Centre on Equines (ICAR-NRCE), Hisar, framing bacteriophages as a cross-sector answer across human, animal and environmental health.</p>
     </div>
   </div>
 </section>
@@ -384,8 +526,9 @@ footer.site{border-top:1px solid var(--line);padding:72px 0 40px}
     <div class="g2">
       <dl class="kv">
         <dt>City</dt><dd>Hisar, Haryana, India</dd>
-        <dt>Dates</dt><dd>3–4 November 2026</dd>
-        <dt>Venue</dt><dd>[Host institute — to be confirmed]</dd>
+        <dt>Dates</dt><dd>Workshop: 1&ndash;2 Nov 2026 &middot; Conference: 3&ndash;4 Nov 2026</dd>
+        <dt>Venue</dt><dd>ICAR-National Research Centre on Equines (ICAR-NRCE), Sirsa Road, Hisar, Haryana &ndash; 125001</dd>
+        <dt>Organiser</dt><dd>NCVTC, ICAR-NRCE under the auspices of SBRT</dd>
         <dt>Getting there</dt><dd>Hisar is connected by rail and road from Delhi (~3 h) and Chandigarh; nearest airports: Delhi (IGI) and Chandigarh.</dd>
       </dl>
       <table class="tbl">
@@ -401,7 +544,7 @@ footer.site{border-top:1px solid var(--line);padding:72px 0 40px}
 
 <section class="cta">
   <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap">
-    <h2>See you in Hisar.</h2>
+    <h2>See you in Nagpur.</h2>
     <div class="acts">
       <a class="btn" href="membership.html#apply">Join SBRT &amp; save 10%</a>
       <a class="btn line" href="contact.html">Ask the secretariat</a>
@@ -421,33 +564,36 @@ footer.site{border-top:1px solid var(--line);padding:72px 0 40px}
         <a href="beyond-the-lab.html">Beyond the Lab</a>
       </div>
       <div>
-        <h4>Gather</h4>
-        <a href="icbrar-2026.html">ICBRAR-2026 · Hisar</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="honors-recognition.html">Honors &amp; recognition</a>
-        <a href="news.html">News &amp; circulars</a>
-        <a href="contact.html">Contact</a>
-      </div>
-      <div>
-        <h4>Join &amp; read</h4>
-        <a href="membership.html">Membership &amp; fees</a>
+        <h4>Students &amp; Research</h4>
+        <a href="students.html">Students &amp; Fellowships</a>
+        <a href="students.html#india-opps">Openings in India</a>
+        <a href="students.html#abroad-opps">Opportunities Abroad</a>
+        <a href="students.html#private-firms">Private Phage Firms</a>
         <a href="publications.html">Publications registry</a>
-        <a href="news.html#pulse">Phage Pulse India</a>
-        <a href="news.html#echoes">Phage Echoes</a>
       </div>
       <div>
-        <h4>Resources</h4>
+        <h4>Gather &amp; News</h4>
+        <a href="icbrar-2026.html">ICBRAR-2026 &middot; Hisar</a>
+        <a href="news.html">News &amp; circulars</a>
+        <a href="news.html#pulse">Phage Pulse India</a>
+        <a href="honors-recognition.html">Honors &amp; recognition</a>
+        <a href="gallery.html">Gallery</a>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <a href="membership.html">Membership &amp; fees</a>
+        <a href="membership.html#apply">Apply online</a>
+        <a href="contact.html">Contact secretariat</a>
         <a href="privacy.html">Privacy note</a>
         <a href="sitemap.html">Sitemap</a>
-        <a href="membership.html#apply">Apply online</a>
-        <a href="mailto:sbrtganga@gmail.com">sbrtganga@gmail.com</a>
       </div>
     </div>
     <div class="frow">
-      <span>SBRT® · Society for Bacteriophage Research &amp; Therapy, India</span>
-      <span>Est. 2018 · Varanasi · sbrtganga@gmail.com</span>
+      <span>SBRT&reg; &middot; Society for Bacteriophage Research &amp; Therapy, India</span>
+      <span>Est. 2018 &middot; Varanasi &middot; sbrtganga@gmail.com</span>
     </div>
     <div class="fmotto">Small phages. Shared purpose. Sustainable impact. &middot; STRONGER TOGETHER</div>
+    <div class="fmotto" style="margin-top:12px;opacity:.82">Crafted by Hiren Joshi &amp; Atif Khan <svg width="16" height="20" viewBox="0 0 40 54" aria-hidden="true" style="vertical-align:-4px;margin:0 5px"><g fill="none" stroke="#c8962e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="20,3 32,10 32,24 20,31 8,24 8,10" fill="#c8962e" fill-opacity=".16"/><rect x="16.5" y="31" width="7" height="2.6" rx=".8" fill="#c8962e" stroke="none"/><path d="M18.6 34v8M21.4 34v8" stroke-width="1.5"/><path d="M18.8 42 11 48M21.2 42 29 48M20 42.5v9" stroke-width="1.5"/></g><circle cx="20" cy="17" r="3.4" fill="#c8962e"/></svg> Keeping the web bug-free.</div>
   </div>
 </footer>
 <script>/* ============================================================================
@@ -699,64 +845,212 @@ footer.site{border-top:1px solid var(--line);padding:72px 0 40px}
 <script>
 (function(){
   "use strict";
-  /* ---- 1. Current-page highlight in the header nav ---------------------- */
-  var here = (location.pathname.split("/").pop() || "index.html");
-  document.querySelectorAll("header nav a").forEach(function (a) {
-    if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
-  });
-
-  /* ---- 2. Hero engine: colour-ink lawn, flight on open, parallax rig ---- */
-  var lawn = document.getElementById("lawn");
-  if (lawn) {
-    var x = lawn.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
-    var dots = [], w = 0, h = 0, last = 0;
-    var cols = ["#ff9933", "#138808", "#000080"];
-    var size = function () { var r = lawn.getBoundingClientRect(); w = r.width; h = r.height; lawn.width = w * dpr; lawn.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
-    size(); addEventListener("resize", size);
-    var hero = lawn.closest(".hero") || lawn.closest(".phead") || lawn.parentElement, rig = document.getElementById("rig");
-    var reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
-    var glyph = function (px, py, s, a, c, rot) {
-      x.save(); x.translate(px, py); x.rotate(rot); x.globalAlpha = a;
-      x.fillStyle = c; x.strokeStyle = c; x.lineWidth = Math.max(1, s * .14); x.lineCap = "round";
-      x.beginPath();
-      for (var k = 0; k < 6; k++) { var an = Math.PI / 3 * k - Math.PI / 2; x.lineTo(Math.cos(an) * s, Math.sin(an) * s); }
-      x.closePath(); x.fill();
-      x.fillRect(-s * .18, s * .9, s * .36, s * 1.9);
-      x.beginPath();
-      x.moveTo(-s * .5, s * 2.8); x.lineTo(-s * .95, s * 3.6);
-      x.moveTo(s * .5, s * 2.8); x.lineTo(s * .95, s * 3.6);
-      x.moveTo(0, s * 2.8); x.lineTo(0, s * 3.7); x.stroke();
-      x.restore();
-    };
-    var FLY = [], T0 = performance.now();
-    if (!reduce) for (var i = 0; i < 10; i++) FLY.push({ t0: T0 + 240 * i + Math.random() * 200, y: (.08 + Math.random() * .7) * Math.max(h, 400), v: 2.6 + Math.random() * 2.2, s: 3.5 + Math.random() * 3, amp: 8 + Math.random() * 20, w0: Math.random() * 6.28, c: cols[i % 3], rot: (Math.random() - .5) * .8, spin: (Math.random() - .5) * .02 });
-    var running = false;
-    var tick = function (now) {
-      x.clearRect(0, 0, w, h);
-      for (var i = FLY.length - 1; i >= 0; i--) { var f = FLY[i];
-        if (now < f.t0) continue;
-        var el = (now - f.t0) / 16.7, px = -60 + f.v * el, py = f.y + Math.sin(f.w0 + el * .04) * f.amp;
-        if (px > w + 80) { FLY.splice(i, 1); continue; }
-        f.rot += f.spin; glyph(px, py, f.s, .75, f.c, f.rot);
-      }
-      for (var j = dots.length - 1; j >= 0; j--) { var d = dots[j];
-        d.r += (d.m - d.r) * .12; d.a -= .006; d.y += .3; d.rot += d.spin;
-        if (d.a <= 0) { dots.splice(j, 1); continue; }
-        glyph(d.x, d.y, d.r, d.a, d.c, d.rot);
-      }
-      if (FLY.length || dots.length) requestAnimationFrame(tick);
-      else { running = false; x.clearRect(0, 0, w, h); }
-    };
-    var kick = function () { if (!running) { running = true; requestAnimationFrame(tick); } };
-    if (FLY.length) kick();
-    hero.addEventListener("pointermove", function (e) {
-      var r = lawn.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, t = performance.now();
-      if (t - last > 38) { last = t; dots.push({ x: px, y: py, r: 1, m: 5 + Math.random() * 5, a: 1, c: cols[Math.random() * 3 | 0], rot: (Math.random() - .5) * 1.4, spin: (Math.random() - .5) * .012 }); if (dots.length > 90) dots.shift(); kick(); }
-      if (!reduce && rig) rig.style.transform = "translate(" + ((px / w - .5) * -14) + "px," + ((py / h - .5) * -10) + "px)";
+  /* ---- 0. Theme toggle (persisted) -------------------------------------- */
+  var root = document.documentElement;
+  var tBtn = document.getElementById("theme-toggle");
+  function applyTheme(th) {
+    root.setAttribute("data-theme", th);
+    var mc = document.querySelector('meta[name="theme-color"]');
+    if (mc) mc.setAttribute("content", th === "dark" ? "#0e0e0f" : "#ffffff");
+    if (tBtn) tBtn.textContent = th === "dark" ? "Light" : "Dark";
+  }
+  try {
+    var savedTheme = localStorage.getItem("sbrt-theme");
+    if (savedTheme === "dark" || savedTheme === "light") applyTheme(savedTheme);
+  } catch (e) {}
+  if (tBtn) {
+    tBtn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem("sbrt-theme", next); } catch (e) {}
     });
   }
 
-  /* ---- 2b. Hero assembly: tile-particles fly in and build the artwork ---- */
+  /* ---- 1. Current-page highlight + mobile drawer ------------------------ */
+  var here = (location.pathname.split("/").pop() || "index.html");
+  document.querySelectorAll("header nav a, #mdrawer a").forEach(function (a) {
+    if (a.getAttribute("href") === here) a.setAttribute("aria-current", "page");
+  });
+  var mBtn = document.getElementById("menu-toggle"), drawer = document.getElementById("mdrawer");
+  if (mBtn && drawer) {
+    mBtn.addEventListener("click", function () {
+      var open = !drawer.hasAttribute("hidden");
+      if (open) { drawer.setAttribute("hidden", ""); mBtn.setAttribute("aria-expanded", "false"); mBtn.textContent = "Menu"; }
+      else { drawer.removeAttribute("hidden"); mBtn.setAttribute("aria-expanded", "true"); mBtn.textContent = "Close"; }
+    });
+    drawer.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        drawer.setAttribute("hidden", ""); mBtn.setAttribute("aria-expanded", "false"); mBtn.textContent = "Menu";
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !drawer.hasAttribute("hidden")) {
+        drawer.setAttribute("hidden", ""); mBtn.setAttribute("aria-expanded", "false"); mBtn.textContent = "Menu";
+      }
+    });
+  }
+
+  /* ---- 2. Hero engine: beautified tricolour phage cursor & ambient lawn - */
+  var lawn = document.getElementById("lawn");
+  if (lawn) {
+    var x = lawn.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
+    var hero = lawn.closest(".hero") || lawn.closest(".phead") || lawn.parentElement, rig = document.getElementById("rig");
+    var dots = [], ripples = [], ambient = [], w = 0, h = 0, last = 0, prevPx = null, prevPy = null;
+    var size = function () {
+      var r = hero.getBoundingClientRect();
+      w = Math.max(r.width, lawn.clientWidth || 0);
+      h = Math.max(r.height, lawn.clientHeight || 0);
+      if (!w || !h) return;
+      lawn.width = Math.round(w * dpr);
+      lawn.height = Math.round(h * dpr);
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    size(); addEventListener("resize", size); requestAnimationFrame(size);
+    if ("ResizeObserver" in window) { try { new ResizeObserver(size).observe(hero); } catch (e) {} }
+    var reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    var getCols = function () {
+      return root.getAttribute("data-theme") === "dark"
+        ? ["#ff9f43", "#39c16c", "#74a3ff"]
+        : ["#f4841a", "#138808", "#102a83"];
+    };
+    var glyph = function (px, py, s, a, c, rot, glow) {
+      if (a <= 0.01 || s <= 0.2) return;
+      x.save(); x.translate(px, py); x.rotate(rot); x.globalAlpha = a;
+      if (glow) { x.shadowColor = c; x.shadowBlur = s * 1.4; }
+      x.fillStyle = c; x.strokeStyle = c; x.lineWidth = Math.max(0.9, s * .15); x.lineCap = "round"; x.lineJoin = "round";
+      // Faceted icosahedral capsid
+      x.beginPath();
+      for (var k = 0; k < 6; k++) { var an = Math.PI / 3 * k - Math.PI / 2; x.lineTo(Math.cos(an) * s, Math.sin(an) * s); }
+      x.closePath(); x.fill();
+      // Subtle inner capsid facet highlight
+      x.save(); x.globalAlpha = a * .32; x.fillStyle = "#ffffff";
+      x.beginPath(); x.moveTo(0, -s * .82); x.lineTo(s * .68, -s * .4); x.lineTo(0, -s * .05); x.lineTo(-s * .68, -s * .4); x.closePath(); x.fill();
+      x.restore();
+      // Collar & banded sheath
+      x.fillRect(-s * .28, s * .88, s * .56, s * .24);
+      x.fillRect(-s * .16, s * 1.15, s * .32, s * 1.55);
+      // Baseplate & jointed tail fibers
+      x.beginPath();
+      x.moveTo(-s * .42, s * 2.7); x.lineTo(s * .42, s * 2.7);
+      x.moveTo(-s * .32, s * 2.7); x.quadraticCurveTo(-s * .92, s * 2.95, -s * 1.05, s * 3.65);
+      x.moveTo(s * .32, s * 2.7); x.quadraticCurveTo(s * .92, s * 2.95, s * 1.05, s * 3.65);
+      x.moveTo(-s * .12, s * 2.7); x.quadraticCurveTo(-s * .42, s * 3.15, -s * .48, s * 3.8);
+      x.moveTo(s * .12, s * 2.7); x.quadraticCurveTo(s * .42, s * 3.15, s * .48, s * 3.8);
+      x.stroke();
+      x.restore();
+    };
+    var FLY = [], T0 = performance.now(), initCols = getCols();
+    if (!reduce) {
+      for (var i = 0; i < 8; i++) {
+        FLY.push({ t0: T0 + 200 * i + Math.random() * 180, y: (.1 + Math.random() * .74) * Math.max(h, 400), v: 2.8 + Math.random() * 2.1, s: 3.4 + Math.random() * 2.4, amp: 10 + Math.random() * 18, w0: Math.random() * 6.28, c: initCols[i % 3], rot: (Math.random() - .5) * .6, spin: (Math.random() - .5) * .018 });
+      }
+      if (hero.classList.contains("hero")) {
+        for (var m = 0; m < 4; m++) {
+          ambient.push({ x: Math.random() * Math.max(w, 800), y: (.15 + Math.random() * .7) * Math.max(h, 500), vx: (Math.random() - .5) * .28, vy: -.12 - Math.random() * .16, s: 3.2 + Math.random() * 2.2, ph: Math.random() * 6.28, c: initCols[m % 3], rot: (Math.random() - .5) * .5 });
+        }
+      }
+    }
+    var running = false;
+    var tick = function (now) {
+      x.clearRect(0, 0, w, h);
+      var cols = getCols();
+      // Ambient slow-drifting background virions on hero
+      for (var m = 0; m < ambient.length; m++) {
+        var am = ambient[m];
+        am.x += am.vx + Math.sin(now * .0009 + am.ph) * .16;
+        am.y += am.vy;
+        am.rot = Math.sin(now * .0011 + am.ph) * .25;
+        if (am.y < -30) { am.y = h + 25; am.x = Math.random() * w; }
+        if (am.x < -30) am.x = w + 25; if (am.x > w + 30) am.x = -25;
+        glyph(am.x, am.y, am.s, .14, cols[m % 3], am.rot, false);
+      }
+      // Opening flight
+      for (var i = FLY.length - 1; i >= 0; i--) {
+        var f = FLY[i];
+        if (now < f.t0) continue;
+        var el = (now - f.t0) / 16.7, px = -60 + f.v * el, py = f.y + Math.sin(f.w0 + el * .04) * f.amp;
+        if (px > w + 80) { FLY.splice(i, 1); continue; }
+        f.rot += f.spin; glyph(px, py, f.s, .72, f.c, f.rot, true);
+      }
+      // Click / adsorption ripples
+      for (var rp = ripples.length - 1; rp >= 0; rp--) {
+        var R = ripples[rp];
+        R.r += (R.max - R.r) * .11;
+        R.a *= .92;
+        if (R.a < .02) { ripples.splice(rp, 1); continue; }
+        x.save(); x.strokeStyle = R.c; x.globalAlpha = R.a; x.lineWidth = 1.2;
+        x.beginPath(); x.arc(R.x, R.y, R.r, 0, Math.PI * 2); x.stroke(); x.restore();
+      }
+      // Cursor-released phages with fluid momentum + gentle buoyancy
+      for (var j = dots.length - 1; j >= 0; j--) {
+        var d = dots[j];
+        d.age++;
+        d.r += (d.m - d.r) * .16;
+        d.vx *= .95; d.vy = d.vy * .95 + .014;
+        d.x += d.vx + Math.sin(d.age * .08 + d.ph) * .28;
+        d.y += d.vy;
+        d.rot += d.spin;
+        var life = 1 - d.age / d.maxAge;
+        if (life <= 0) { dots.splice(j, 1); continue; }
+        var alpha = Math.min(1, d.age / 7) * (life * life) * .82;
+        glyph(d.x, d.y, d.r, alpha, d.c, d.rot, d.age < 18);
+      }
+      if (FLY.length || dots.length || ripples.length || ambient.length) requestAnimationFrame(tick);
+      else { running = false; x.clearRect(0, 0, w, h); }
+    };
+    var kick = function () { if (!running) { running = true; requestAnimationFrame(tick); } };
+    if (FLY.length || ambient.length) kick();
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      if (!w || !h) size();
+      var px = e.clientX - r.left, py = e.clientY - r.top, t = performance.now();
+      var dx = prevPx == null ? 0 : Math.max(-14, Math.min(14, px - prevPx));
+      var dy = prevPy == null ? 0 : Math.max(-14, Math.min(14, py - prevPy));
+      prevPx = px; prevPy = py;
+      var cols = getCols();
+      if (t - last > 30) {
+        last = t;
+        var ang = Math.atan2(dy, dx);
+        dots.push({
+          x: px + (Math.random() - .5) * 6, y: py + (Math.random() - .5) * 6,
+          vx: dx * .16 + (Math.random() - .5) * .65, vy: dy * .16 - .35 + (Math.random() - .5) * .45,
+          r: .8, m: 3.6 + Math.random() * 3.4, age: 0, maxAge: 62 + (Math.random() * 24 | 0),
+          ph: Math.random() * 6.28, c: cols[Math.random() * 3 | 0],
+          rot: (dx || dy) ? ang * .25 + (Math.random() - .5) * .5 : (Math.random() - .5) * .9,
+          spin: (Math.random() - .5) * .022
+        });
+        if (dots.length > 72) dots.shift();
+        kick();
+      }
+      if (rig) {
+        var nx = px / Math.max(w, 1) - .5, ny = py / Math.max(h, 1) - .5;
+        rig.style.transform = "translate(" + (nx * -16) + "px," + (ny * -11) + "px) rotate(" + (nx * 1.4) + "deg)";
+      }
+    });
+    hero.addEventListener("pointerdown", function (e) {
+      var r = hero.getBoundingClientRect();
+      if (!w || !h) size();
+      var px = e.clientX - r.left, py = e.clientY - r.top, cols = getCols();
+      ripples.push({ x: px, y: py, r: 4, max: 52, a: .55, c: cols[Math.random() * 3 | 0] });
+      for (var b = 0; b < 8; b++) {
+        var a = (Math.PI * 2 / 8) * b + Math.random() * .3, sp = 1.4 + Math.random() * 1.5;
+        dots.push({
+          x: px, y: py, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - .3,
+          r: 1.2, m: 4.0 + Math.random() * 2.8, age: 0, maxAge: 68,
+          ph: Math.random() * 6.28, c: cols[b % 3],
+          rot: a + Math.PI / 2, spin: (Math.random() - .5) * .03
+        });
+      }
+      if (dots.length > 88) dots.splice(0, dots.length - 88);
+      kick();
+    });
+    hero.addEventListener("pointerleave", function () {
+      prevPx = null; prevPy = null;
+      if (!reduce && rig) rig.style.transform = "translate(0px,0px) rotate(0deg)";
+    });
+  }
+
+  /* ---- 2b. Hero assembly: finer particle tiles fly in to build phage ---- */
   (function () {
     var box = document.querySelector(".phage");
     var img = box && box.querySelector("img");
@@ -764,27 +1058,27 @@ footer.site{border-top:1px solid var(--line);padding:72px 0 40px}
     if (!box || !img || !cv) return;
     var reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
     var done = function () { img.style.opacity = "1"; box.classList.add("assembled"); };
-    var boot = function () {
+    var boot = function (force) {
       var W = img.clientWidth | 0, H = img.clientHeight | 0;
-      if (reduce || innerWidth < 720 || !W || !H) { done(); return; }
+      if ((!force && reduce) || innerWidth < 600 || !W || !H) { done(); return; }
       var off = document.createElement("canvas"); off.width = W; off.height = H;
       var ox = off.getContext("2d", { willReadFrequently: true });
       ox.drawImage(img, 0, 0, W, H);
       var px = null;
       try { px = ox.getImageData(0, 0, W, H).data; } catch (e) { px = null; }
-      var T = 14, cols = Math.ceil(W / T), rows = Math.ceil(H / T), tiles = [];
+      var T = W > 340 ? 10 : 12, cols = Math.ceil(W / T), rows = Math.ceil(H / T), tiles = [];
       for (var ry = 0; ry < rows; ry++) for (var rx = 0; rx < cols; rx++) {
-        var has = !px, x, y;   /* no pixel access? animate every tile — white ones stay invisible */
-        if (px) for (y = ry * T; y < Math.min((ry + 1) * T, H) && !has; y += 3)
-          for (x = rx * T; x < Math.min((rx + 1) * T, W); x += 3) {
+        var has = !px, x, y;
+        if (px) for (y = ry * T; y < Math.min((ry + 1) * T, H) && !has; y += 2)
+          for (x = rx * T; x < Math.min((rx + 1) * T, W); x += 2) {
             var o = (y * W + x) * 4;
             if (px[o] < 244 || px[o + 1] < 244 || px[o + 2] < 244) { has = true; break; }
           }
         if (!has) continue;
-        var a = Math.random() * 6.283, d = 260 + Math.random() * 560;
+        var a = Math.random() * 6.283, d = 180 + Math.random() * 420;
         tiles.push({ sx: rx * T, sy: ry * T, sw: Math.min(T, W - rx * T), sh: Math.min(T, H - ry * T),
-          tx: rx * T, ty: ry * T, ox: Math.cos(a) * d, oy: Math.sin(a) * d - 120,
-          dl: Math.random() * 850, du: 800 + Math.random() * 700 });
+          tx: rx * T, ty: ry * T, ox: Math.cos(a) * d, oy: Math.sin(a) * d - 80,
+          dl: (ry / Math.max(rows, 1)) * 420 + Math.random() * 380, du: 780 + Math.random() * 520 });
       }
       if (!tiles.length) { done(); return; }
       img.style.opacity = "0";
@@ -798,8 +1092,8 @@ footer.site{border-top:1px solid var(--line);padding:72px 0 40px}
           var t = tiles[i], k = (el - t.dl) / t.du;
           if (k < 0) { alive = true; continue; }
           if (k > 1) k = 1; else alive = true;
-          var e = 1 - Math.pow(1 - k, 3), s = 1.7 - .7 * e;
-          c.globalAlpha = Math.min(1, k * 3);
+          var e = k === 1 ? 1 : 1 - Math.pow(2, -10 * k), s = 1.45 - .45 * e;
+          c.globalAlpha = Math.min(1, k * 2.8);
           c.drawImage(off, t.sx, t.sy, t.sw, t.sh,
             t.tx + t.ox * (1 - e) - t.sw * (s - 1) / 2,
             t.ty + t.oy * (1 - e) - t.sh * (s - 1) / 2, t.sw * s, t.sh * s);
@@ -810,18 +1104,43 @@ footer.site{border-top:1px solid var(--line);padding:72px 0 40px}
       raf = requestAnimationFrame(frame);
     };
     var raf = 0, safety = 0;
-    var play = function () { cancelAnimationFrame(raf); clearTimeout(safety); safety = setTimeout(done, 6000); boot(); };
+    var play = function () { cancelAnimationFrame(raf); clearTimeout(safety); safety = setTimeout(done, 5500); boot(true); };
     box.addEventListener("click", function () { play(); });
-    if (img.complete && img.naturalWidth) boot(); else img.addEventListener("load", boot, { once: true });
-    safety = setTimeout(done, 6000); /* safety: never hold the artwork hostage */
+    if (img.complete && img.naturalWidth) boot(false); else img.addEventListener("load", function () { boot(false); }, { once: true });
+    safety = setTimeout(done, 5500);
   })();
+  /* ---- 3. Reveal on scroll ---------------------------------------------- */
+  var revEls = document.querySelectorAll(".reveal");
+  if (revEls.length) {
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+      }, { rootMargin: "0px 0px -30px 0px" });
+      revEls.forEach(function (el) { io.observe(el); });
+    } else {
+      revEls.forEach(function (el) { el.classList.add("in"); });
+    }
+  }
 
-  /* ---- 5. Publication search + filter ----------------------------------- */
+  /* ---- 4. Publication search + year/topic filter ------------------------ */
   var searchInput = document.getElementById("pub-search");
   var yearSelect = document.getElementById("pub-year");
   var topicSelect = document.getElementById("pub-topic");
+  function populatePubYears() {
+    if (!yearSelect) return;
+    var prev = yearSelect.value;
+    var years = {}, arr = [];
+    document.querySelectorAll(".pub").forEach(function (item) {
+      var y = (item.getAttribute("data-year") || "").trim();
+      if (y && !years[y]) { years[y] = 1; arr.push(y); }
+    });
+    arr.sort(function (a, b) { return Number(b) - Number(a); });
+    yearSelect.innerHTML = '<option value="">All years</option>' + arr.map(function (y) {
+      return '<option value="' + y + '">' + y + '</option>';
+    }).join("");
+    if (prev && years[prev]) yearSelect.value = prev;
+  }
   function filterPubs() {
-    /* queried fresh each run so live-synced sheets re-filter correctly */
     var pubItems = Array.prototype.slice.call(document.querySelectorAll(".pub"));
     if (!pubItems.length) return;
     var q = (searchInput && searchInput.value || "").toLowerCase().trim();
@@ -841,15 +1160,19 @@ footer.site{border-top:1px solid var(--line);padding:72px 0 40px}
     var countEl = document.getElementById("pub-count");
     if (countEl) countEl.textContent = visible + " publication" + (visible === 1 ? "" : "s");
   }
+  populatePubYears();
   [searchInput, yearSelect, topicSelect].forEach(function (el) {
     if (el) el.addEventListener("input", filterPubs);
     if (el) el.addEventListener("change", filterPubs);
   });
+  var pubListEl = document.getElementById("pub-list");
+  if (pubListEl && "MutationObserver" in window) {
+    new MutationObserver(function () { populatePubYears(); filterPubs(); }).observe(pubListEl, { childList: true });
+  }
   filterPubs();
 
-  /* ---- 6. Member directory search --------------------------------------- */
+  /* ---- 5. Member directory search --------------------------------------- */
   var memSearch = document.getElementById("mem-search");
-  var memRows = Array.prototype.slice.call(document.querySelectorAll("[data-member]"));
   if (memSearch) {
     memSearch.addEventListener("input", function () {
       var memRows = Array.prototype.slice.call(document.querySelectorAll("[data-member]"));
@@ -865,7 +1188,7 @@ footer.site{border-top:1px solid var(--line);padding:72px 0 40px}
     });
   }
 
-  /* ---- 7. Contact form -> composes an email to the secretariat ---------- */
+  /* ---- 6. Contact form -> composes an email to the secretariat ---------- */
   var form = document.getElementById("contact-form");
   if (form) {
     form.addEventListener("submit", function (e) {
@@ -879,6 +1202,7 @@ footer.site{border-top:1px solid var(--line);padding:72px 0 40px}
       var box = document.getElementById("form-status");
       if (box) {
         box.className = "callout";
+        box.style.display = "block";
         box.innerHTML = "<b>Opening your email app…</b> The message is addressed to the secretariat (sbrtganga@gmail.com). If nothing opens, write to us directly at that address.";
         box.scrollIntoView({ behavior: "smooth", block: "center" });
       }
@@ -888,9 +1212,7 @@ footer.site{border-top:1px solid var(--line);padding:72px 0 40px}
       }, 350);
     });
   }
-
 })();
-
 </script>
 </body>
 </html>
